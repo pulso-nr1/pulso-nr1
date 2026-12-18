@@ -1,0 +1,331 @@
+:host {
+  display: block;
+  width: 100%;
+  color: #18181B;
+}
+
+.pulso-auth-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background: hsla(198, 100%, 98%, 0.28);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+}
+
+@media (min-width: 576px) {
+  .pulso-auth-wrapper {
+    width: 100%;
+    min-height: 620px;
+    height: 100%;
+    border-radius: 0;
+    border: 1px solid hsla(198, 100%, 98%, 0.85);
+    box-shadow:
+      0 14px 36px hsla(199, 15%, 80%, 0.45),
+      inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95),
+      inset 0 -1px 1px hsla(199, 59%, 89%, 0.45);
+    overflow: hidden;
+  }
+}
+
+.stage-layer {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border-radius: 0;
+}
+
+@media (min-width: 576px) {
+  .stage-layer {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+}
+
+/* Área superior sem arredondamento na imagem/hero */
+.pulso-top-hero {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+  height: 48%;
+  background: linear-gradient(
+    145deg,
+    hsla(200, 100%, 80%, 0.58) 0%,
+    hsla(199, 59%, 89%, 0.50) 52%,
+    hsla(201, 18%, 85%, 0.44) 100%
+  );
+  border-radius: 0;
+  
+  box-shadow:
+    0 10px 24px hsla(199, 15%, 80%, 0.35),
+    inset 0 -2px 6px hsla(198, 100%, 98%, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-top: 10px;
+}
+
+/* Versão compacta na camada de login */
+.pulso-top-hero--compact {
+  min-height: 112px;
+  height: 24%;
+  padding-top: 6px;
+  border-radius: 0;
+}
+
+.pulso-brand-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pulso-brand-box--compact {
+  gap: 8px;
+}
+
+.pulso-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: hsla(198, 100%, 98%, 0.55);
+  border: 1px solid hsla(198, 100%, 98%, 0.9);
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.pulso-top-hero--compact .pulso-logo-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 1.25rem;
+}
+
+.pulso-logo-text {
+  font-size: 2.05rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #18181B;
+  line-height: 1;
+}
+
+.pulso-top-hero--compact .pulso-logo-text {
+  font-size: 1.6rem;
+}
+
+/* Corpo inferior em vidro claro */
+.pulso-bottom-body {
+  flex: 1;
+  min-height: 0;
+  background: hsla(198, 100%, 98%, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 40px 40px 0 0;
+  padding: 18px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pulso-bottom-body--login {
+  justify-content: flex-start;
+  padding: 14px 20px 18px;
+  gap: 8px;
+  border-radius: 40px 40px 0 0;
+}
+
+/* Formulário com APENAS as bordas superiores arredondadas */
+.pulso-login-form {
+  width: 100%;
+  background: hsla(198, 100%, 98%, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsla(198, 100%, 98%, 0.9);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding: 16px 18px 18px;
+  box-shadow:
+    0 8px 22px hsla(199, 15%, 80%, 0.32),
+    inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+}
+
+.stage-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #18181B;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.pulso-bottom-body--login .stage-title {
+  font-size: 1.35rem;
+}
+
+.stage-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3.5px;
+  background-color: hsl(200, 100%, 80%);
+  border-radius: 999px;
+  margin-top: 4px;
+}
+
+.stage-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.48;
+  color: #3F3F46;
+  margin-top: 6px;
+}
+
+.stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 4px;
+}
+
+.swipe-hint {
+  font-size: 0.85rem;
+  color: #52525B;
+}
+
+.btn-continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: hsla(198, 100%, 98%, 0.45);
+  border: 1px solid hsla(198, 100%, 98%, 0.85);
+  border-radius: 999px;
+  color: #18181B;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 5px 6px 5px 14px;
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-continue:hover {
+  background: hsla(198, 100%, 98%, 0.72);
+  transform: translateY(-1px);
+}
+
+.btn-continue-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: hsl(200, 100%, 80%);
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  color: #18181B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.btn-voltar-glass {
+  background: hsla(199, 59%, 89%, 0.45);
+  border: 1px solid hsla(198, 100%, 98%, 0.85);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3F3F46;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-voltar-glass:hover {
+  background: hsla(199, 59%, 89%, 0.75);
+  color: #18181B;
+}
+
+/* Campos de entrada em vidro transparente */
+.field-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #18181B;
+  margin-bottom: 5px;
+}
+
+.underline-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: hsla(198, 100%, 98%, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid hsla(198, 100%, 98%, 0.9);
+  border-radius: 14px;
+  padding: 8px 13px;
+  box-shadow: inset 0 1px 2px hsla(199, 15%, 80%, 0.35);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.underline-field:focus-within {
+  background: hsla(198, 100%, 98%, 0.82);
+  box-shadow:
+    0 0 0 3px hsla(200, 100%, 80%, 0.55),
+    inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+}
+
+.underline-field input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.92rem;
+  color: #18181B;
+  background: transparent;
+}
+
+.underline-field input::placeholder {
+  color: #52525B;
+}
+
+/* Botão Entrar usando o azul-céu da paleta em vidro */
+.btn-pulso-submit {
+  background: hsla(200, 100%, 80%, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #18181B;
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  box-shadow:
+    0 6px 18px hsla(200, 100%, 80%, 0.45),
+    inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-pulso-submit:hover {
+  background: hsl(200, 100%, 80%);
+  transform: translateY(-1px);
+}
