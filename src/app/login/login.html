@@ -1,0 +1,83 @@
+<div #containerRef class="pulso-auth-wrapper pulso-glass">
+  <!-- CAMADA 1: BEM-VINDO -->
+  <section #welcomeLayer class="stage-layer">
+    <div class="pulso-top-hero">
+      <div class="pulso-brand-box">
+        <span class="pulso-logo-icon pulso-glass" aria-hidden="true">🌀</span>
+        <span class="pulso-logo-text">PULSO</span>
+      </div>
+    </div>
+
+    <div class="pulso-bottom-body">
+      <div>
+        <h1 class="stage-title">Bem-vindo</h1>
+        <p class="stage-subtitle">
+          Escuta do dia, devolutivas e manifestações da sua unidade em um só lugar.
+        </p>
+      </div>
+
+      <div class="stage-footer">
+        <span class="swipe-hint">Role ou arraste para cima</span>
+        <button type="button" class="btn-continue" (click)="irParaLogin()">
+          <span>Continuar</span>
+          <span class="btn-continue-circle" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMADA 2: ENTRAR (LOGIN) -->
+  <section #loginLayer class="stage-layer">
+    <div class="pulso-top-hero pulso-top-hero--compact">
+      <div class="pulso-brand-box pulso-brand-box--compact">
+        <span class="pulso-logo-icon pulso-glass" aria-hidden="true">🌀</span>
+        <span class="pulso-logo-text">PULSO</span>
+      </div>
+    </div>
+
+    <div class="pulso-bottom-body pulso-bottom-body--login">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="stage-title m-0">Login</h2>
+        <button
+          type="button"
+          class="btn-voltar-glass"
+          (click)="voltarParaBemVindo()"
+        >
+          ↓ Voltar
+        </button>
+      </div>
+
+      <form (ngSubmit)="entrar()">
+        <div class="mb-3">
+          <label for="matricula" class="field-label">Matrícula</label>
+          <div class="underline-field">
+            <input
+              id="matricula"
+              name="matricula"
+              type="text"
+              placeholder="Ex.: 104233"
+              [(ngModel)]="matricula"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="senha" class="field-label">Senha</label>
+          <div class="underline-field">
+            <input
+              id="senha"
+              name="senha"
+              type="password"
+              placeholder="••••••••"
+              [(ngModel)]="senha"
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-pulso-submit w-100 mt-2">
+          Entrar
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
