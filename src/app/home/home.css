@@ -1,13 +1,15 @@
 :host {
   display: block;
   width: 100%;
+  color: #18181B;
 }
 
 .pulso-home {
+  position: relative;
   width: 100%;
   max-width: 640px;
   margin: 0 auto;
-  padding: 18px 18px 124px;
+  padding: 20px 18px 128px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -21,7 +23,7 @@
   gap: 8px;
   padding-top: 8px;
   padding-bottom: 14px;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .pulso-header-side {
@@ -41,13 +43,24 @@
 }
 
 .pulso-brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 13px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    hsla(200, 100%, 80%, 0.72),
+    hsla(198, 100%, 98%, 0.62)
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  box-shadow:
+    0 10px 24px hsla(199, 59%, 75%, 0.35),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: hsl(201, 88%, 28%);
+  color: #18181B;
 }
 
 .pulso-brand-name {
@@ -55,38 +68,41 @@
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--text-main);
+  color: #18181B;
 }
 
-.pulso-points {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  color: var(--text-main);
-  white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.pulso-points:hover {
-  background: var(--glass-surface-hover);
-  transform: translateY(-1px);
-}
-
-.pulso-points-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: hsl(200, 100%, 45%);
-  box-shadow: 0 0 8px hsla(200, 100%, 80%, 0.9);
-}
-
-/* Cards transparentes */
+/* Liquid Glass nos cards */
 .pulso-card {
-  border-radius: 24px;
-  color: var(--text-main);
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  color: #18181B;
+  background: linear-gradient(
+    160deg,
+    hsla(198, 100%, 98%, 0.68) 0%,
+    hsla(199, 59%, 89%, 0.44) 55%,
+    hsla(200, 100%, 80%, 0.34) 100%
+  );
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.92);
+  box-shadow:
+    0 14px 34px hsla(199, 25%, 74%, 0.35),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98),
+    inset 0 -1px 2px hsla(200, 100%, 80%, 0.35);
+}
+
+.pulso-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    hsla(198, 100%, 98%, 0.48) 0%,
+    hsla(198, 100%, 98%, 0) 100%
+  );
+  pointer-events: none;
 }
 
 .pulso-escuta {
@@ -94,49 +110,64 @@
 }
 
 .pulso-tags {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .pulso-tag {
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(8px);
+  border: 1px solid hsla(198, 100%, 98%, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .pulso-tag--amber {
-  background: hsla(200, 100%, 80%, 0.42);
-  color: hsl(201, 85%, 22%);
-}
-
-.pulso-tag--neutral {
-  background: hsla(199, 59%, 89%, 0.45);
-  color: var(--text-main);
+  background: hsla(200, 100%, 80%, 0.62);
+  color: #18181B;
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.9);
 }
 
 .pulso-escuta-title {
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.25;
+  position: relative;
+  z-index: 1;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.22;
   letter-spacing: -0.02em;
-  color: var(--text-main);
+  color: #18181B;
   margin: 0 0 10px;
 }
 
+.pulso-escuta-title::after {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: hsl(200, 100%, 80%);
+  margin-top: 6px;
+}
+
 .pulso-escuta-desc {
-  font-size: 0.94rem;
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
   line-height: 1.55;
-  color: var(--text-muted);
+  color: #3F3F46;
   margin: 0 0 22px;
 }
 
 .pulso-cta {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: inline-flex;
   align-items: center;
@@ -144,19 +175,27 @@
   gap: 8px;
   padding: 13px 20px;
   border-radius: 999px;
-  background: hsla(202, 48%, 12%, 0.88);
-  border: 1px solid hsla(198, 100%, 98%, 0.45);
-  color: var(--pulso-frost-white);
-  font-size: 0.95rem;
-  font-weight: 600;
-  box-shadow: inset 0 1px 0 hsla(198, 100%, 98%, 0.25);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  background: linear-gradient(
+    135deg,
+    hsla(200, 100%, 80%, 0.92) 0%,
+    hsla(199, 59%, 89%, 0.88) 100%
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.98);
+  color: #18181B;
+  font-size: 0.96rem;
+  font-weight: 700;
+  box-shadow:
+    0 8px 22px hsla(200, 100%, 80%, 0.5),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pulso-cta:hover {
-  background: hsl(202, 48%, 12%);
-  color: var(--pulso-frost-white);
+  color: #18181B;
   transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px hsla(200, 100%, 80%, 0.65),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 1);
 }
 
 /* Sequência e atalhos */
@@ -178,22 +217,30 @@
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .pulso-action-item:hover {
-  background: var(--glass-surface-hover);
   transform: translateY(-1px);
+  border-color: hsla(198, 100%, 98%, 1);
 }
 
 .pulso-icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: hsla(199, 59%, 89%, 0.42);
-  border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 var(--glass-border-strong);
-  color: var(--text-main);
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    hsla(198, 100%, 98%, 0.76),
+    hsla(200, 100%, 80%, 0.48)
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  box-shadow:
+    0 6px 14px hsla(199, 25%, 74%, 0.25),
+    inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  color: #18181B;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -201,6 +248,8 @@
 }
 
 .pulso-card-body {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
 }
@@ -209,69 +258,83 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--text-main);
+  color: #18181B;
   margin: 0 0 3px;
 }
 
 .pulso-item-desc {
   font-size: 0.88rem;
   line-height: 1.45;
-  color: var(--text-soft);
+  color: #3F3F46;
   margin: 0;
 }
 
 .pulso-chevron {
-  font-size: 1.35rem;
+  position: relative;
+  z-index: 1;
+  font-size: 1.4rem;
   line-height: 1;
-  color: var(--text-soft);
+  color: #3F3F46;
   flex-shrink: 0;
 }
 
-/* Menu flutuante inferior */
-.pulso-nav-wrap {
+/* Menu Inferior Flutuante Liquid Glass */
+.bottom-nav {
   position: fixed;
+  bottom: 18px;
   left: 0;
   right: 0;
-  bottom: 18px;
-  z-index: 1000;
   display: flex;
   justify-content: center;
   padding: 0 16px;
   pointer-events: none;
+  z-index: 100;
 }
 
-.pulso-nav {
+.bottom-nav-pill {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px;
+  gap: 6px;
+  padding: 7px;
+  background: linear-gradient(
+    150deg,
+    hsla(198, 100%, 98%, 0.76),
+    hsla(199, 59%, 89%, 0.56)
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
   border-radius: 999px;
-  max-width: 100%;
+  box-shadow:
+    0 14px 32px hsla(199, 25%, 70%, 0.42),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98);
 }
 
-.pulso-nav-btn {
-  width: 54px;
-  height: 48px;
+.nav-item {
+  width: 50px;
+  height: 46px;
   border-radius: 999px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-main);
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  color: #18181B;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.pulso-nav-btn:hover {
-  background: hsla(199, 59%, 89%, 0.45);
-  color: var(--text-main);
+.nav-item:hover {
+  background: hsla(198, 100%, 98%, 0.65);
+  transform: translateY(-1px);
 }
 
-.pulso-nav-btn.is-active {
-  background: hsla(200, 100%, 80%, 0.42);
-  border: 1px solid var(--glass-border-strong);
-  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
-  color: hsl(201, 85%, 20%);
+.nav-item.ativo {
+  background: hsla(200, 100%, 80%, 0.82);
+  border: 1px solid hsla(198, 100%, 98%, 0.98);
+  box-shadow:
+    0 6px 14px hsla(200, 100%, 80%, 0.45),
+    inset 0 1px 1px hsla(198, 100%, 98%, 1);
+  color: #18181B;
 }
 
 @media (max-width: 420px) {
@@ -279,8 +342,8 @@
     font-size: 1.85rem;
   }
 
-  .pulso-nav-btn {
-    width: 48px;
-    height: 46px;
+  .nav-item {
+    width: 46px;
+    height: 44px;
   }
 }

@@ -1,0 +1,311 @@
+:host {
+  display: block;
+  width: 100%;
+  color: #18181B;
+}
+
+.recebida-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 8%, hsla(200, 100%, 80%, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, hsla(199, 59%, 89%, 0.72) 0%, transparent 48%),
+    linear-gradient(165deg, hsla(198, 100%, 98%, 0.92) 0%, hsla(199, 59%, 89%, 0.62) 100%);
+  display: flex;
+  justify-content: center;
+  padding: 24px 20px 36px;
+  color: #18181B;
+}
+
+.recebida-container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+.recebida-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.recebida-spacer {
+  width: 44px;
+  height: 44px;
+}
+
+.btn-voltar {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181B;
+  text-decoration: none;
+  background: hsla(198, 100%, 98%, 0.72);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  box-shadow:
+    0 8px 20px hsla(199, 25%, 74%, 0.28),
+    inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-voltar:hover {
+  background: hsla(198, 100%, 98%, 0.92);
+  transform: translateY(-1px);
+}
+
+.recebida-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.recebida-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    hsla(200, 100%, 80%, 0.78),
+    hsla(198, 100%, 98%, 0.68)
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181B;
+}
+
+.recebida-brand-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #18181B;
+}
+
+.recebida-intro {
+  margin-bottom: 22px;
+}
+
+.recebida-intro h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px 0;
+}
+
+.recebida-intro h1::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: hsl(200, 100%, 80%);
+  margin-top: 5px;
+}
+
+.recebida-intro p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #3F3F46;
+  margin: 0;
+}
+
+/* Base Liquid Glass */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(
+    160deg,
+    hsla(198, 100%, 98%, 0.74) 0%,
+    hsla(199, 59%, 89%, 0.5) 55%,
+    hsla(200, 100%, 80%, 0.34) 100%
+  );
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  box-shadow:
+    0 14px 34px hsla(199, 25%, 74%, 0.34),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98),
+    inset 0 -1px 2px hsla(200, 100%, 80%, 0.35);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    hsla(198, 100%, 98%, 0.48) 0%,
+    hsla(198, 100%, 98%, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* Card Protocolo */
+.card-protocolo {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.protocolo-meta {
+  position: relative;
+  z-index: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3F3F46;
+  margin-bottom: 6px;
+}
+
+.protocolo-codigo {
+  position: relative;
+  z-index: 1;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #18181B;
+  margin-bottom: 16px;
+}
+
+.btn-copiar {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: hsla(200, 100%, 80%, 0.62);
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #18181B;
+  cursor: pointer;
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-copiar:hover {
+  background: hsla(200, 100%, 80%, 0.85);
+  transform: translateY(-1px);
+}
+
+.aviso-print {
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: #3F3F46;
+  padding: 0 4px;
+  margin: 0 0 24px 0;
+}
+
+/* Linha do tempo */
+.timeline-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 22px;
+  margin-bottom: 28px;
+}
+
+.timeline-linha {
+  position: absolute;
+  top: 27px;
+  left: 30px;
+  right: 46px;
+  height: 2px;
+  background: hsla(198, 100%, 98%, 0.9);
+  z-index: 1;
+}
+
+.status-passo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ponto-status {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: hsla(198, 100%, 98%, 0.92);
+  border: 1.5px solid #3F3F46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-passo.ativo .ponto-status {
+  background-color: #18181B;
+  border-color: #18181B;
+  box-shadow: 0 0 0 4px hsla(200, 100%, 80%, 0.65);
+}
+
+.ponto-interno {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: hsla(198, 100%, 98%, 0.98);
+}
+
+.status-label {
+  font-size: 0.82rem;
+  color: #3F3F46;
+}
+
+.status-passo.ativo .status-label {
+  color: #18181B;
+  font-weight: 800;
+}
+
+/* Botão Final Liquid Glass */
+.recebida-footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.btn-guardei {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 20px;
+  background: linear-gradient(
+    135deg,
+    hsla(200, 100%, 80%, 0.92) 0%,
+    hsla(199, 59%, 89%, 0.88) 100%
+  );
+  color: #18181B;
+  border: 1px solid hsla(198, 100%, 98%, 0.98);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow:
+    0 8px 22px hsla(200, 100%, 80%, 0.5),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-guardei:hover {
+  color: #18181B;
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px hsla(200, 100%, 80%, 0.65),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 1);
+}

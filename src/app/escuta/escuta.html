@@ -1,0 +1,80 @@
+<div class="escuta-page">
+  <div class="escuta-container">
+    <!-- Topo: Botão Voltar + Marca em espiral -->
+    <header class="escuta-header">
+      <a routerLink="/home" class="btn-voltar" aria-label="Voltar para início">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+
+      <div class="escuta-brand">
+        <span class="escuta-brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12c0-1.6 1.3-2.9 2.9-2.9 2.1 0 3.7 1.8 3.7 3.9 0 3-2.6 5.4-5.7 5.4-4 0-7.2-3.4-7.2-7.5 0-4.9 4.1-8.8 9.1-8.8 5.6 0 10.1 4.5 10.1 10.1" />
+          </svg>
+        </span>
+        <span class="escuta-brand-name">Pulso</span>
+      </div>
+
+      <span class="escuta-spacer" aria-hidden="true"></span>
+    </header>
+
+    <!-- Pergunta 1 -->
+    <section class="pergunta-bloco glass-card">
+      <h1 class="pergunta-titulo">Ontem, você conseguiu fazer uma pausa de verdade?</h1>
+
+      <div class="opcoes-lista">
+        @for (opcao of opcoesPausa; track opcao) {
+          <button
+            type="button"
+            class="opcao-card"
+            [class.selecionado]="pausaSelecionada === opcao"
+            (click)="selecionarPausa(opcao)"
+          >
+            <span class="radio-circulo">
+              @if (pausaSelecionada === opcao) {
+                <span class="radio-ponto"></span>
+              }
+            </span>
+            <span class="opcao-texto">{{ opcao }}</span>
+          </button>
+        }
+      </div>
+
+      <p class="pergunta-nota">Não existe resposta certa. Conta como foi.</p>
+    </section>
+
+    <!-- Pergunta 2 -->
+    <section class="pergunta-bloco glass-card">
+      <h2 class="pergunta-titulo">Quando você chegou em casa ontem, como estava sua energia?</h2>
+
+      <div class="escala-grid">
+        @for (nivel of niveisEnergia; track nivel) {
+          <button
+            type="button"
+            class="escala-box"
+            [class.selecionado]="energiaSelecionada === nivel"
+            (click)="selecionarEnergia(nivel)"
+          >
+            {{ nivel }}
+          </button>
+        }
+      </div>
+
+      <div class="escala-legendas">
+        <span>No zero</span>
+        <span>Sobrando</span>
+      </div>
+    </section>
+
+    <!-- Botão Seguir -->
+    <footer class="escuta-footer">
+      <a routerLink="/escuta-enviada" class="btn-seguir">
+        <span>Seguir</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </footer>
+  </div>
+</div>
