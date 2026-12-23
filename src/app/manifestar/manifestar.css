@@ -1,0 +1,89 @@
+:host { display: block; width: 100%; color: #18181B; }
+
+.manifestar-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 8%, hsla(200, 100%, 80%, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, hsla(199, 59%, 89%, 0.72) 0%, transparent 48%),
+    linear-gradient(165deg, hsla(198, 100%, 98%, 0.92) 0%, hsla(199, 59%, 89%, 0.62) 100%);
+  display: flex; flex-direction: column; align-items: center; padding: 28px 20px 128px; color: #18181B;
+}
+
+.manifestar-container { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 18px; }
+.manifestar-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+
+.manifestar-brand {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;
+}
+
+.manifestar-brand-icon {
+  width: 40px; height: 40px; border-radius: 13px;
+  background: linear-gradient(145deg, hsla(200, 100%, 80%, 0.78), hsla(198, 100%, 98%, 0.68));
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  box-shadow: 0 8px 20px hsla(199, 59%, 75%, 0.35), inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+  backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%);
+  display: inline-flex; align-items: center; justify-content: center; color: #18181B;
+}
+
+.manifestar-brand-name { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #18181B; }
+.manifestar-header h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px 0; }
+.manifestar-header h1::after { content: ''; display: block; width: 40px; height: 3.5px; border-radius: 999px; background: hsl(200, 100%, 80%); margin-top: 5px; }
+.manifestar-header p { font-size: 0.94rem; line-height: 1.5; color: #3F3F46; margin: 0; }
+
+.glass-card {
+  position: relative; overflow: hidden; border-radius: 28px; padding: 20px;
+  background: linear-gradient(160deg, hsla(198, 100%, 98%, 0.72) 0%, hsla(199, 59%, 89%, 0.48) 55%, hsla(200, 100%, 80%, 0.34) 100%);
+  backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.94);
+  box-shadow: 0 14px 34px hsla(199, 25%, 74%, 0.34), inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98), inset 0 -1px 2px hsla(200, 100%, 80%, 0.35);
+}
+.glass-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 46%; background: linear-gradient(180deg, hsla(198, 100%, 98%, 0.48) 0%, hsla(198, 100%, 98%, 0) 100%); pointer-events: none; }
+
+.bloco-campo { margin-bottom: 0; }
+.campo-label { position: relative; z-index: 1; display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 12px; color: #18181B; }
+.opcoes-tipo { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.tipo-card {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 15px 16px;
+  background: hsla(198, 100%, 98%, 0.56); border: 1px solid hsla(198, 100%, 98%, 0.92); border-radius: 18px;
+  font-size: 0.95rem; font-weight: 600; color: #18181B; cursor: pointer; text-align: left;
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95); transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.tipo-card:hover { background: hsla(198, 100%, 98%, 0.8); transform: translateY(-1px); }
+.tipo-card.selecionado { background: linear-gradient(135deg, hsla(200, 100%, 80%, 0.72), hsla(199, 59%, 89%, 0.75)); border-color: hsla(198, 100%, 98%, 1); box-shadow: 0 6px 16px hsla(200, 100%, 80%, 0.35), inset 0 1px 1px hsla(198, 100%, 98%, 1); }
+
+.radio-circulo { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #3F3F46; background-color: hsla(198, 100%, 98%, 0.85); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tipo-card.selecionado .radio-circulo { border-color: #18181B; background-color: #18181B; }
+.radio-ponto { width: 7px; height: 7px; border-radius: 50%; background-color: hsla(198, 100%, 98%, 0.98); }
+
+.textarea-wrapper {
+  position: relative; z-index: 1; background: hsla(198, 100%, 98%, 0.58);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsla(198, 100%, 98%, 0.95); border-radius: 18px; padding: 14px 14px 34px;
+  box-shadow: inset 0 1px 2px hsla(199, 25%, 74%, 0.3);
+}
+.textarea-wrapper:focus-within { background: hsla(198, 100%, 98%, 0.86); box-shadow: 0 0 0 3px hsla(200, 100%, 80%, 0.55), inset 0 1px 1px hsla(198, 100%, 98%, 1); }
+.textarea-wrapper textarea { width: 100%; border: none; outline: none; resize: none; font-family: inherit; font-size: 0.94rem; line-height: 1.5; color: #18181B; background: transparent; }
+.textarea-wrapper textarea::placeholder { color: #52525B; }
+.contador { position: absolute; bottom: 10px; right: 14px; font-size: 0.78rem; font-weight: 600; color: #52525B; }
+
+.btn-enviar {
+  width: 100%; padding: 15px 20px;
+  background: linear-gradient(135deg, hsla(200, 100%, 80%, 0.92) 0%, hsla(199, 59%, 89%, 0.88) 100%);
+  color: #18181B; border: 1px solid hsla(198, 100%, 98%, 0.98); border-radius: 999px;
+  font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  box-shadow: 0 8px 22px hsla(200, 100%, 80%, 0.5), inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+}
+.btn-enviar:disabled { background: hsla(198, 100%, 98%, 0.55); color: #52525B; box-shadow: none; cursor: not-allowed; }
+
+.bottom-nav { position: fixed; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; z-index: 100; }
+.bottom-nav-pill {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px;
+  background: linear-gradient(150deg, hsla(198, 100%, 98%, 0.76), hsla(199, 59%, 89%, 0.56));
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid hsla(198, 100%, 98%, 0.96); border-radius: 999px;
+  box-shadow: 0 14px 32px hsla(199, 25%, 70%, 0.42), inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98);
+}
+.nav-item { width: 50px; height: 46px; border-radius: 999px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #18181B; transition: background-color 0.2s ease, transform 0.2s ease; }
+.nav-item:hover { background: hsla(198, 100%, 98%, 0.65); transform: translateY(-1px); }
+.nav-item.ativo { background: hsla(200, 100%, 80%, 0.82); border: 1px solid hsla(198, 100%, 98%, 0.98); box-shadow: 0 6px 14px hsla(200, 100%, 80%, 0.45), inset 0 1px 1px hsla(198, 100%, 98%, 1); color: #18181B; }

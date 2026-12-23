@@ -1,0 +1,303 @@
+:host {
+  display: block;
+  width: 100%;
+  color: #18181B;
+}
+
+.enviada-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 8%, hsla(200, 100%, 80%, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, hsla(199, 59%, 89%, 0.72) 0%, transparent 48%),
+    linear-gradient(165deg, hsla(198, 100%, 98%, 0.92) 0%, hsla(199, 59%, 89%, 0.62) 100%);
+  display: flex;
+  justify-content: center;
+  padding: 24px 20px 36px;
+  color: #18181B;
+}
+
+.enviada-container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topo */
+.enviada-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.enviada-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enviada-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    hsla(200, 100%, 80%, 0.78),
+    hsla(198, 100%, 98%, 0.68)
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181B;
+}
+
+.enviada-brand-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #18181B;
+}
+
+.pontos-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: linear-gradient(
+    145deg,
+    hsla(198, 100%, 98%, 0.78),
+    hsla(200, 100%, 80%, 0.45)
+  );
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #18181B;
+  box-shadow:
+    0 8px 20px hsla(199, 25%, 74%, 0.28),
+    inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+}
+
+.ponto-icone {
+  display: flex;
+  align-items: center;
+  color: #18181B;
+}
+
+.pontos-badge span {
+  color: #3F3F46;
+}
+
+/* Sucesso */
+.sucesso-bloco {
+  margin-bottom: 22px;
+}
+
+.check-circulo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    hsla(200, 100%, 80%, 0.85),
+    hsla(198, 100%, 98%, 0.78)
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.98);
+  box-shadow:
+    0 8px 20px hsla(200, 100%, 80%, 0.45),
+    inset 0 1px 1px hsla(198, 100%, 98%, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181B;
+  margin-bottom: 16px;
+}
+
+.sucesso-titulo {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #18181B;
+  margin: 0 0 8px 0;
+}
+
+.sucesso-titulo::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: hsl(200, 100%, 80%);
+  margin-top: 6px;
+}
+
+.ganho-pontos {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: hsla(200, 100%, 80%, 0.55);
+  border: 1px solid hsla(198, 100%, 98%, 0.92);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #18181B;
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+}
+
+/* Base Liquid Glass */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(
+    160deg,
+    hsla(198, 100%, 98%, 0.74) 0%,
+    hsla(199, 59%, 89%, 0.5) 55%,
+    hsla(200, 100%, 80%, 0.34) 100%
+  );
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  box-shadow:
+    0 14px 34px hsla(199, 25%, 74%, 0.34),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98),
+    inset 0 -1px 2px hsla(200, 100%, 80%, 0.35);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    hsla(198, 100%, 98%, 0.48) 0%,
+    hsla(198, 100%, 98%, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* Card Sequência */
+.card-sequencia {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.espiral-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    hsla(198, 100%, 98%, 0.78),
+    hsla(200, 100%, 80%, 0.42)
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sequencia-info {
+  position: relative;
+  z-index: 1;
+}
+
+.sequencia-info h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #18181B;
+  margin: 0 0 4px 0;
+}
+
+.sequencia-info p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #3F3F46;
+  margin: 0;
+}
+
+/* Card Privacidade */
+.card-privacidade {
+  margin-bottom: 24px;
+}
+
+.privacidade-item {
+  position: relative;
+  z-index: 1;
+  padding: 16px 20px;
+}
+
+.privacidade-item.topo {
+  background: transparent;
+}
+
+.privacidade-item.base {
+  background: hsla(200, 100%, 80%, 0.34);
+  border-top: 1px solid hsla(198, 100%, 98%, 0.88);
+}
+
+.privacidade-item h3 {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 4px 0;
+}
+
+.privacidade-item p {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #3F3F46;
+  margin: 0;
+}
+
+/* Botão Voltar Liquid Glass */
+.enviada-footer {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.btn-voltar-inicio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 20px;
+  background: linear-gradient(
+    135deg,
+    hsla(200, 100%, 80%, 0.92) 0%,
+    hsla(199, 59%, 89%, 0.88) 100%
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.98);
+  border-radius: 999px;
+  color: #18181B;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow:
+    0 8px 22px hsla(200, 100%, 80%, 0.5),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-voltar-inicio:hover {
+  color: #18181B;
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px hsla(200, 100%, 80%, 0.65),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 1);
+}

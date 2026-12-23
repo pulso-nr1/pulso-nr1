@@ -1,0 +1,100 @@
+<div class="manifestar-page">
+  <div class="manifestar-container">
+    <!-- Cabeçalho -->
+    <header class="manifestar-header">
+      <div class="manifestar-brand">
+        <span class="manifestar-brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12c0-1.6 1.3-2.9 2.9-2.9 2.1 0 3.7 1.8 3.7 3.9 0 3-2.6 5.4-5.7 5.4-4 0-7.2-3.4-7.2-7.5 0-4.9 4.1-8.8 9.1-8.8 5.6 0 10.1 4.5 10.1 10.1" />
+          </svg>
+        </span>
+        <span class="manifestar-brand-name">Pulso</span>
+      </div>
+
+      <h1>Manifestar</h1>
+      <p>Um espaço para relatar, com calma, algo que acontece no seu setor ou registrar uma ocorrência.</p>
+    </header>
+
+    <!-- Seleção de Tipo -->
+    <section class="bloco-campo glass-card">
+      <label class="campo-label">O que você quer fazer?</label>
+      <div class="opcoes-tipo">
+        @for (tipo of tiposManifestacao; track tipo) {
+          <button
+            type="button"
+            class="tipo-card"
+            [class.selecionado]="tipoSelecionado === tipo"
+            (click)="selecionarTipo(tipo)"
+          >
+            <span class="radio-circulo">
+              @if (tipoSelecionado === tipo) {
+                <span class="radio-ponto"></span>
+              }
+            </span>
+            <span>{{ tipo }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- Campo de Texto -->
+    <section class="bloco-campo glass-card">
+      <label for="relato" class="campo-label">Conte o que aconteceu</label>
+      <div class="textarea-wrapper">
+        <textarea
+          id="relato"
+          rows="6"
+          maxlength="1000"
+          placeholder="Escreva com suas palavras. Evite nomes de pessoas."
+          [value]="relato"
+          (input)="atualizarTexto($event)"
+        ></textarea>
+        <span class="contador">{{ relato.length }} / 1000</span>
+      </div>
+    </section>
+
+    <!-- Botão Enviar -->
+    <button
+      type="button"
+      class="btn-enviar"
+      [disabled]="relato.trim().length === 0"
+      (click)="enviarManifestacao()"
+    >
+      <span>Enviar manifestação</span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+
+  <!-- Barra de Navegação Inferior Flutuante Liquid Glass -->
+  <nav class="bottom-nav" aria-label="Menu principal">
+    <div class="bottom-nav-pill">
+      <a routerLink="/home" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }" class="nav-item" aria-label="Início">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+
+      <a routerLink="/manifestar" routerLinkActive="ativo" class="nav-item" aria-label="Manifestar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </a>
+
+      <a routerLink="/devolutivas" routerLinkActive="ativo" class="nav-item" aria-label="Devolutivas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+        </svg>
+      </a>
+
+      <a routerLink="/pontos" routerLinkActive="ativo" class="nav-item" aria-label="Pontos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+        </svg>
+      </a>
+    </div>
+  </nav>
+</div>

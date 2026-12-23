@@ -1,128 +1,55 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import gsap from 'gsap';
-import { Observer } from 'gsap/Observer';
-
-gsap.registerPlugin(Observer);
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class Login implements AfterViewInit, OnDestroy {
-  private readonly router = inject(Router);
-  private readonly ngZone = inject(NgZone);
+export class Login {
+  @ViewChild('containerRef') containerRef?: ElementRef<HTMLDivElement>;
 
-  @ViewChild('containerRef') containerRef!: ElementRef<HTMLElement>;
-  @ViewChild('welcomeLayer') welcomeLayer!: ElementRef<HTMLElement>;
-  @ViewChild('loginLayer') loginLayer!: ElementRef<HTMLElement>;
-
+  etapaAtual: 'welcome' | 'login' = 'welcome';
   matricula = '';
   senha = '';
-  lembrar = true;
-  mostrandoLogin = false;
 
-  private observer?: Observer;
-  private animando = false;
-
-  ngAfterViewInit(): void {
-    gsap.set(this.loginLayer.nativeElement, {
-      y: 90,
-      opacity: 0,
-      display: 'none',
-      pointerEvents: 'none',
-    });
-
-    gsap.set(this.welcomeLayer.nativeElement, {
-      y: 0,
-      opacity: 1,
-      display: 'flex',
-      pointerEvents: 'auto',
-    });
-
-    this.ngZone.runOutsideAngular(() => {
-      this.observer = Observer.create({
-        target: window,
-        type: 'wheel,touch,pointer',
-        wheelSpeed: 1,
-        tolerance: 25,
-        preventDefault: false,
-        onUp: () => {
-          // Arrastar para cima ou rolar para baixo -> vai para o Login
-          if (!this.mostrandoLogin && !this.animando) {
-            this.ngZone.run(() => this.irParaLogin());
-          }
-        },
-        onDown: () => {
-          // Arrastar para baixo ou rolar para cima -> volta para Bem-vindo
-          if (this.mostrandoLogin && !this.animando) {
-            this.ngZone.run(() => this.voltarParaBemVindo());
-          }
-        },
-      });
-    });
-  }
+  private touchStartY = 0;
 
   irParaLogin(): void {
-    if (this.mostrandoLogin || this.animando) return;
-    this.mostrandoLogin = true;
-    this.animando = true;
-
-    gsap.set(this.loginLayer.nativeElement, { display: 'flex' });
-
-    const tl = gsap.timeline({
-      defaults: { duration: 0.6, ease: 'power3.out' },
-      onComplete: () => {
-        gsap.set(this.welcomeLayer.nativeElement, { display: 'none' });
-        this.animando = false;
-      },
-    });
-
-    tl.to(
-      this.welcomeLayer.nativeElement,
-      { y: -70, opacity: 0, pointerEvents: 'none' },
-      0
-    ).to(
-      this.loginLayer.nativeElement,
-      { y: 0, opacity: 1, pointerEvents: 'auto' },
-      0.1
-    );
+    this.etapaAtual = 'login';
   }
 
   voltarParaBemVindo(): void {
-    if (!this.mostrandoLogin || this.animando) return;
-    this.mostrandoLogin = false;
-    this.animando = true;
-
-    gsap.set(this.welcomeLayer.nativeElement, { display: 'flex' });
-
-    const tl = gsap.timeline({
-      defaults: { duration: 0.55, ease: 'power3.out' },
-      onComplete: () => {
-        gsap.set(this.loginLayer.nativeElement, { display: 'none' });
-        this.animando = false;
-      },
-    });
-
-    tl.to(
-      this.loginLayer.nativeElement,
-      { y: 90, opacity: 0, pointerEvents: 'none' },
-      0
-    ).to(
-      this.welcomeLayer.nativeElement,
-      { y: 0, opacity: 1, pointerEvents: 'auto' },
-      0.1
-    );
+    this.etapaAtual = 'welcome';
   }
 
   entrar(): void {
-    this.router.navigate(['/home']);
+    console.log('Login:', { matricula: this.matricula, senha: this.senha });
   }
 
-  ngOnDestroy(): void {
-    this.observer?.kill();
+  @HostListener('wheel', ['$event'])
+  onWheel(event: WheelEvent): void {
+    if (event.deltaY > 25 && this.etapaAtual === 'welcome') {
+      this.irParaLogin();
+    } else if (event.deltaY < -25 && this.etapaAtual === 'login') {
+      this.voltarParaBemVindo();
+    }
+  }
+
+  onTouchStart(event: TouchEvent): void {
+    this.touchStartY = event.touches[0].clientY;
+  }
+
+  onTouchEnd(event: TouchEvent): void {
+    const touchEndY = event.changedTouches[0].clientY;
+    const deltaY = touchEndY - this.touchStartY;
+
+    if (deltaY < -50 && this.etapaAtual === 'welcome') {
+      this.irParaLogin();
+    } else if (deltaY > 50 && this.etapaAtual === 'login') {
+      this.voltarParaBemVindo();
+    }
   }
 }

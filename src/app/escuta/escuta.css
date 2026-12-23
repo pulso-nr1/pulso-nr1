@@ -1,0 +1,320 @@
+:host {
+  display: block;
+  width: 100%;
+  color: #18181B;
+}
+
+.escuta-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 8%, hsla(200, 100%, 80%, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, hsla(199, 59%, 89%, 0.72) 0%, transparent 48%),
+    linear-gradient(165deg, hsla(198, 100%, 98%, 0.92) 0%, hsla(199, 59%, 89%, 0.62) 100%);
+  display: flex;
+  justify-content: center;
+  padding: 24px 20px 36px;
+  color: #18181B;
+}
+
+.escuta-container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.escuta-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.escuta-spacer {
+  width: 44px;
+  height: 44px;
+}
+
+.btn-voltar {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181B;
+  text-decoration: none;
+  background: hsla(198, 100%, 98%, 0.72);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  box-shadow:
+    0 8px 20px hsla(199, 25%, 74%, 0.28),
+    inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-voltar:hover {
+  background: hsla(198, 100%, 98%, 0.92);
+  transform: translateY(-1px);
+}
+
+.escuta-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.escuta-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    hsla(200, 100%, 80%, 0.78),
+    hsla(198, 100%, 98%, 0.68)
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181B;
+}
+
+.escuta-brand-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #18181B;
+}
+
+/* Base Liquid Glass */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 22px 20px;
+  background: linear-gradient(
+    160deg,
+    hsla(198, 100%, 98%, 0.74) 0%,
+    hsla(199, 59%, 89%, 0.5) 55%,
+    hsla(200, 100%, 80%, 0.34) 100%
+  );
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  box-shadow:
+    0 14px 34px hsla(199, 25%, 74%, 0.34),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98),
+    inset 0 -1px 2px hsla(200, 100%, 80%, 0.35);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    hsla(198, 100%, 98%, 0.48) 0%,
+    hsla(198, 100%, 98%, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.pergunta-bloco {
+  margin-bottom: 0;
+}
+
+.pergunta-titulo {
+  position: relative;
+  z-index: 1;
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #18181B;
+  margin: 0 0 18px;
+}
+
+.pergunta-titulo::after {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: hsl(200, 100%, 80%);
+  margin-top: 6px;
+}
+
+/* Lista de opções de rádio */
+.opcoes-lista {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcao-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  background: hsla(198, 100%, 98%, 0.56);
+  border: 1px solid hsla(198, 100%, 98%, 0.92);
+  border-radius: 18px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.opcao-card:hover {
+  background: hsla(198, 100%, 98%, 0.8);
+  transform: translateY(-1px);
+}
+
+.opcao-card.selecionado {
+  background: linear-gradient(
+    135deg,
+    hsla(200, 100%, 80%, 0.75),
+    hsla(199, 59%, 89%, 0.75)
+  );
+  border-color: hsla(198, 100%, 98%, 1);
+  box-shadow:
+    0 6px 16px hsla(200, 100%, 80%, 0.35),
+    inset 0 1px 1px hsla(198, 100%, 98%, 1);
+}
+
+.radio-circulo {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #3F3F46;
+  background-color: hsla(198, 100%, 98%, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.opcao-card.selecionado .radio-circulo {
+  border-color: #18181B;
+  background-color: #18181B;
+}
+
+.radio-ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: hsla(198, 100%, 98%, 0.98);
+}
+
+.opcao-texto {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #18181B;
+}
+
+.pergunta-nota {
+  position: relative;
+  z-index: 1;
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: #3F3F46;
+}
+
+/* Escala de Energia (1 a 5) */
+.escala-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.escala-box {
+  height: 54px;
+  background: hsla(198, 100%, 98%, 0.58);
+  border: 1px solid hsla(198, 100%, 98%, 0.94);
+  border-radius: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #18181B;
+  cursor: pointer;
+  box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.escala-box:hover {
+  background: hsla(198, 100%, 98%, 0.84);
+  transform: translateY(-1px);
+}
+
+.escala-box.selecionado {
+  background: linear-gradient(
+    135deg,
+    hsla(200, 100%, 80%, 0.92),
+    hsla(199, 59%, 89%, 0.88)
+  );
+  border-color: hsla(198, 100%, 98%, 1);
+  color: #18181B;
+  box-shadow:
+    0 6px 16px hsla(200, 100%, 80%, 0.5),
+    inset 0 1px 1px hsla(198, 100%, 98%, 1);
+}
+
+.escala-legendas {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3F3F46;
+}
+
+/* Botão Seguir Liquid Glass */
+.escuta-footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.btn-seguir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 20px;
+  background: linear-gradient(
+    135deg,
+    hsla(200, 100%, 80%, 0.92) 0%,
+    hsla(199, 59%, 89%, 0.88) 100%
+  );
+  border: 1px solid hsla(198, 100%, 98%, 0.98);
+  color: #18181B;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow:
+    0 8px 22px hsla(200, 100%, 80%, 0.5),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-seguir:hover {
+  color: #18181B;
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px hsla(200, 100%, 80%, 0.65),
+    inset 0 1.5px 1px hsla(198, 100%, 98%, 1);
+}

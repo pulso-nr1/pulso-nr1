@@ -1,0 +1,66 @@
+:host { display: block; width: 100%; color: #18181B; }
+
+.devolutivas-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 8%, hsla(200, 100%, 80%, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, hsla(199, 59%, 89%, 0.72) 0%, transparent 48%),
+    linear-gradient(165deg, hsla(198, 100%, 98%, 0.92) 0%, hsla(199, 59%, 89%, 0.62) 100%);
+  display: flex; flex-direction: column; align-items: center; padding: 28px 20px 128px; color: #18181B;
+}
+
+.devolutivas-container { width: 100%; max-width: 640px; }
+.devolutivas-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+
+.devolutivas-brand {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;
+}
+
+.devolutivas-brand-icon {
+  width: 40px; height: 40px; border-radius: 13px;
+  background: linear-gradient(145deg, hsla(200, 100%, 80%, 0.78), hsla(198, 100%, 98%, 0.68));
+  border: 1px solid hsla(198, 100%, 98%, 0.96);
+  box-shadow: 0 8px 20px hsla(199, 59%, 75%, 0.35), inset 0 1.5px 1px hsla(198, 100%, 98%, 0.95);
+  backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%);
+  display: inline-flex; align-items: center; justify-content: center; color: #18181B;
+}
+
+.devolutivas-brand-name { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #18181B; }
+.devolutivas-header h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px 0; }
+.devolutivas-header h1::after { content: ''; display: block; width: 40px; height: 3.5px; border-radius: 999px; background: hsl(200, 100%, 80%); margin-top: 5px; }
+.devolutivas-header p { font-size: 0.94rem; line-height: 1.5; color: #3F3F46; margin: 0; }
+
+.devolutivas-lista { display: flex; flex-direction: column; gap: 12px; }
+
+.glass-card {
+  position: relative; overflow: hidden; border-radius: 26px;
+  background: linear-gradient(160deg, hsla(198, 100%, 98%, 0.74) 0%, hsla(199, 59%, 89%, 0.5) 55%, hsla(200, 100%, 80%, 0.34) 100%);
+  backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid hsla(198, 100%, 98%, 0.95);
+  box-shadow: 0 14px 34px hsla(199, 25%, 74%, 0.34), inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98), inset 0 -1px 2px hsla(200, 100%, 80%, 0.35);
+}
+.glass-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 46%; background: linear-gradient(180deg, hsla(198, 100%, 98%, 0.48) 0%, hsla(198, 100%, 98%, 0) 100%); pointer-events: none; }
+
+.devolutiva-item { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; transition: transform 0.2s ease, border-color 0.2s ease; }
+.devolutiva-item:hover { transform: translateY(-1px); border-color: hsla(198, 100%, 98%, 1); }
+
+.data-badge {
+  position: relative; z-index: 1; flex-shrink: 0; padding: 6px 12px;
+  background: hsla(200, 100%, 80%, 0.62); border: 1px solid hsla(198, 100%, 98%, 0.95); border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; color: #18181B; margin-top: 2px; box-shadow: inset 0 1px 1px hsla(198, 100%, 98%, 0.95);
+}
+.devolutiva-conteudo { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.devolutiva-conteudo h2 { font-size: 1.02rem; font-weight: 700; line-height: 1.3; color: #18181B; margin: 0 0 4px 0; }
+.devolutiva-conteudo p { font-size: 0.88rem; line-height: 1.48; color: #3F3F46; margin: 0; }
+
+.bottom-nav { position: fixed; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; z-index: 100; }
+.bottom-nav-pill {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px;
+  background: linear-gradient(150deg, hsla(198, 100%, 98%, 0.76), hsla(199, 59%, 89%, 0.56));
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid hsla(198, 100%, 98%, 0.96); border-radius: 999px;
+  box-shadow: 0 14px 32px hsla(199, 25%, 70%, 0.42), inset 0 1.5px 1px hsla(198, 100%, 98%, 0.98);
+}
+.nav-item { width: 50px; height: 46px; border-radius: 999px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #18181B; transition: background-color 0.2s ease, transform 0.2s ease; }
+.nav-item:hover { background: hsla(198, 100%, 98%, 0.65); transform: translateY(-1px); }
+.nav-item.ativo { background: hsla(200, 100%, 80%, 0.82); border: 1px solid hsla(198, 100%, 98%, 0.98); box-shadow: 0 6px 14px hsla(200, 100%, 80%, 0.45), inset 0 1px 1px hsla(198, 100%, 98%, 1); color: #18181B; }
